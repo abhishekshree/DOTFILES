@@ -73,6 +73,28 @@ rather than inlining them in a `for` header, and prefer `for x in it` over
 - **`mem::take` / `mem::replace` / `Option::take`** to move a value out of
   `&mut` without cloning.
 
+## The refinement loop
+
+When code feels clunky, don't rewrite from scratch - hunt wrinkles in this order:
+
+1. **Read the std docs first.** Most boilerplate already has a std method:
+   `read_to_string`, `str::lines`, `split_once`, `is_empty`, `starts_with`.
+2. **Let inference work.** Drop explicit types until ambiguity actually
+   forces one.
+3. **Pattern-match, never index.** `parts[0]` hides a panic; `split_once`
+   plus `match` makes the failure visible.
+4. **Don't gloss over errors.** Return `Result`, propagate with `?`, give the
+   error type real variants.
+5. **Break up responsibilities.** One function or type per job, so each is
+   testable in isolation.
+6. **A stringy signature is a missing abstraction.** `Result<Option<(String,
+   String)>>` wants an enum naming the outcomes; a raw `(String, String)`
+   wants a `KeyValue` newtype with `TryFrom<&str>`.
+7. **Make boundaries ergonomic.** Accept `impl BufRead` (or `&str`, `&[T]`)
+   instead of a path or concrete type - files, strings, streams and test
+   fixtures all fit.
+8. Repeat: move more logic into the type system until the wrinkles stop.
+
 ## Pattern catalog
 
 Pick by the force, not by fashion. Each entry: use when - avoid when.
@@ -272,6 +294,34 @@ let _guard = mutex.lock().expect("lock poisoned");
 fn process<T: AsRef<str> + Into<String> + Clone + Debug>(t: T)
 // good
 fn process(t: &str)   // add a bound only when a second caller needs it
+```
+
+**Manual split and index**
+
+```rust
+// smell: allocates, indexes, hides a panic on lines without '='
+let parts = line.split('=').collect::<Vec<_>>();
+let k = parts[0].trim();
+if k.len() > 0 {
+    cfg.insert(k.to_string(), parts[1].trim().to_string());
+}
+// good: no allocation, failure is visible and explicit
+match line.split_once('=') {
+    Some((k, v)) if !k.trim().is_empty() => {
+        cfg.insert(k.trim().to_string(), v.trim().to_string());
+    }
+    _ => return Err(ParseError::InvalidLine(line.to_string())),
+}
+```
+
+**Unnamed outcomes in the signature**
+
+```rust
+// smell: which is it - missing, empty, comment, or error?
+fn parse_line(line: &str) -> Result<Option<(String, String)>, ParseError>
+// good: every outcome is named
+enum ParsedLine { KeyValue(KeyValue), Comment(String), Empty }
+fn parse_line(line: &str) -> Result<ParsedLine, ParseError>
 ```
 
 **`Default` hiding fields**
