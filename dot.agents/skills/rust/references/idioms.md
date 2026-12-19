@@ -27,7 +27,9 @@ top-down:
 - `map` to transform, `filter` to select, `filter_map` to do both,
   `flat_map` to expand, `fold` to reduce, `collect` once at the end.
 - Fallible pipelines: collect into `Result<Vec<_>, _>` and apply `?` once:
-  `items.iter().map(parse).collect::<Result<Vec<_>, _>>()?`.
+  `items.iter().map(parse).collect::<Result<Vec<_>, _>>()?`. The destination
+  type chooses the control flow: `Vec<Result<..>>` keeps every result,
+  `Result<Vec<..>>` stops at the first error.
 - Aggregate with `sum`, `product`, `min/max_by_key`, `count`, `any`, `all`,
   `position`, `find`, `try_fold` (early exit with `?`).
 - Chain lazily and collect once. Don't collect between steps, and don't build a
@@ -83,8 +85,8 @@ When code feels clunky, don't rewrite from scratch - hunt wrinkles in this order
    forces one.
 3. **Pattern-match, never index.** `parts[0]` hides a panic; `split_once`
    plus `match` makes the failure visible.
-4. **Don't gloss over errors.** Return `Result`, propagate with `?`, give the
-   error type real variants.
+4. **Don't gloss over errors.** Return `Result`, propagate with `?`, and add
+   `.context()` so a failure reads well (`anyhow` in application code).
 5. **Break up responsibilities.** One function or type per job, so each is
    testable in isolation.
 6. **A stringy signature is a missing abstraction.** `Result<Option<(String,
@@ -94,6 +96,46 @@ When code feels clunky, don't rewrite from scratch - hunt wrinkles in this order
    instead of a path or concrete type - files, strings, streams and test
    fixtures all fit.
 8. Repeat: move more logic into the type system until the wrinkles stop.
+
+## Thinking in traits
+
+Traits describe **capabilities**, not taxonomies - ask what a type can *do*,
+not what it *is*. `Read` and `Write` are separate because they are orthogonal:
+a `TcpStream` implements both, a `&[u8]` only `Read`.
+
+- **The value of an abstraction is the code that no longer needs to exist
+  between its users.** `collect()` works because `Iterator` (producer) and
+  `FromIterator` (consumer) meet through a shared item type - each side
+  extends independently.
+- **Small traits, better contracts.** Split a fat trait by capability
+  (`Fetch`, `Store`) instead of one `Context` that also runs the app.
+  Functions ask for exactly the bounds they use; tests fake one capability at
+  a time.
+- **Enum or trait?** Enum = closed set: you know every variant, and
+  exhaustive `match` helps refactors in application code. Trait = open set:
+  other crates implement it without touching yours (open/closed principle).
+  A sealed trait is the middle: usable but not implementable externally.
+- **Put bounds on impls, not types.** `impl<T: Clone> Clone for Batch<T>`
+  keeps `Batch<TcpStream>` valid; a bound on the struct would not. Blanket
+  impls (`ToString` for every `Display`) express reusable implications -
+  implement `From` and get `Into` for free.
+- **Wrappers preserve contracts.** `File -> BufReader<File> ->
+  Take<BufReader<File>>` still implements `Read`: each layer adds a
+  capability and the parser stays ignorant of how its input was assembled.
+  Iterator adapters work the same way, including conditional extras like
+  `DoubleEndedIterator` when the source is double-ended.
+- **Write concretely first.** Introduce a trait when the same implementation
+  is copied across types - by then you have real examples to test the
+  abstraction against. Give every trait a contract you can state in one
+  sentence.
+- **Count the cost.** Abstraction costs readers (bounds spread across
+  files); generics cost compile time and binary size through
+  monomorphization; `dyn` trades inlining for one compiled caller. Not every
+  trait is dyn-compatible.
+- **The destination type can define behavior.** The same
+  `input.iter().map(parse)` yields `Vec<Result<..>>` (every result kept) or
+  `Result<Vec<..>>` (stops at the first error) - `collect()` just calls the
+  destination's `FromIterator`.
 
 ## Pattern catalog
 
