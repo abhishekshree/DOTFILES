@@ -111,6 +111,7 @@ usually the API design, not the syntax - restructure ownership instead of annota
 - **Use the strongest std type:** `PathBuf` / `&Path` for paths, `Duration` for spans,
   `NonZeroU32` internally only (keep plain integers at API boundaries).
 - **Independent flags** use `bitflags`; an enum models exactly one choice.
+- **Match on slices, don't index.** `v[0]` after `is_empty()` is two operations that can drift apart. `match v.as_slice() { [] => .., [one] => .., _ => .. }` binds the element only when it exists and forces the other lengths to be handled.
 
 ## Derive and implement the standard traits eagerly
 
