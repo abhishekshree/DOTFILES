@@ -1,0 +1,131 @@
+{
+ "groups": [
+  [
+   0,
+   "Prelude"
+  ],
+  [
+   1,
+   "The theorem"
+  ],
+  [
+   5,
+   "Differentials"
+  ],
+  [
+   7,
+   "Proof strategy"
+  ],
+  [
+   9,
+   "A hidden group"
+  ],
+  [
+   11,
+   "Symmetry"
+  ],
+  [
+   14,
+   "The squeeze"
+  ],
+  [
+   18,
+   "End"
+  ]
+ ],
+ "titles": [
+  "At least half of the numbers are independent",
+  "Choose the inputs well, and constants fall out",
+  "Logarithms behave like free variables",
+  "A machine can settle every sentence about the real exponential",
+  "Trade polynomials for linear algebra",
+  "The chain rule breaks, as freely as it can",
+  "What the exponential forgets",
+  "Proof strategy: find an integer vector that cannot exist",
+  "Set the numbers in motion",
+  "A subgroup would give us the integers",
+  "Galois symmetries add loops to paths",
+  "There are as many symmetries as there can be",
+  "First case: all the exponentials are algebraic",
+  "Second case: trap a group between two images",
+  "The first inclusion: too small not to be zero",
+  "The second inclusion: count zeros in two ways",
+  "Symmetry does not allow so many zeros",
+  "Back to the point, and the circle closes"
+ ],
+ "scenes": [
+  {
+   "key": "bound",
+   "page": 1,
+   "from": 248,
+   "to": 456,
+   "label": "The theorem",
+   "location": "§1 · Theorem 1.1",
+   "title": "At least half of the numbers are independent",
+   "takeaway": "Count the inputs together with their exponentials.",
+   "intro": "Hermite proved in 1873 that $e$ is transcendental, and Lindemann proved it for $\\pi$ in 1882. Soon after came the theorem of Lindemann and Weierstrass. If algebraic numbers $z_1,\\ldots,z_m$ are linearly independent over $\\mathbb Q$, then $e^{z_1},\\ldots,e^{z_m}$ are algebraically independent: no nonzero polynomial over $\\mathbb Q$ vanishes at them.",
+   "answer": "<p>For other inputs this fails, since $e^{i\\pi}=-1$. In the 1960s Schanuel proposed a remedy that should work for all complex numbers: count the inputs together with the outputs [16, 23].</p><div class=\"statement\"><p><button class=\"cite lead\" data-result=\"t1.1\">Theorem 1.1</button> <span class=\"name\">(Schanuel’s conjecture)</span><b class=\"lead\">.</b> For all $z_1,\\ldots,z_m\\in\\mathbb C$,<div class=\"show\">$$\\mathrm{trdeg}_{\\mathbb Q}\\,\\mathbb Q(z_1,\\ldots,z_m,e^{z_1},\\ldots,e^{z_m})\\ \\ge\\ \\mathrm{rk}_{\\mathbb Q}(z_1,\\ldots,z_m).$$</div></p></div><p>Here $\\mathrm{trdeg}$ is the largest number of algebraically independent elements of the field, and $\\mathrm{rk}_{\\mathbb Q}$ is the dimension of the rational span. So if the $m$ inputs are linearly independent over $\\mathbb Q$, at least $m$ of the $2m$ numbers are algebraically independent.</p><p>One cannot ask for more: if the inputs are algebraic, only the $m$ outputs are left to be independent. Let us first see what the theorem buys, and then how it is proved.</p>",
+   "formula": "",
+   "layout": "stack",
+   "aside": {
+    "after": "are algebraically independent.",
+    "ask": "Why the rank, and not simply m?",
+    "body": "For $z=(1,2)$ the four numbers are $1,2,e,e^2$. They all lie in $\\mathbb Q(e)$, so the transcendence degree is $1$. The rank is also $1$, because $2=2\\cdot1$."
+   }
+  },
+  {
+   "key": "five",
+   "page": 2,
+   "from": 201,
+   "to": 484,
+   "label": "Five constants",
+   "location": "§1 · Corollary 1.2",
+   "title": "Choose the inputs well, and constants fall out",
+   "takeaway": "Ten numbers built from five constants, and five of them must be independent.",
+   "intro": "The theorem is strongest when inputs and outputs overlap. Then a few numbers must carry all the independence.",
+   "answer": "<div class=\"statement\"><p><button class=\"cite lead\" data-result=\"c1.2\">Corollary 1.2</button> <span class=\"name\">(Five constants)</span><b class=\"lead\">.</b> The numbers $e$, $\\pi$, $\\log\\pi$, $e^\\pi$ and $\\pi^e$ are algebraically independent over $\\mathbb Q$.</p></div><p><i>Proof.</i> Write down the right table.</p><div class=\"show\">$$\\begin{array}{c|ccccc} z & 1 & i\\pi & \\log\\pi & \\pi & e\\log\\pi\\\\[3pt]\\hline\\rule{0pt}{1.25em} e^z & e & -1 & \\pi & e^\\pi & \\pi^e\\end{array}$$</div><p>Every entry is built from $i$ and the five constants, and $i$ is algebraic. So if the five inputs are linearly independent over $\\mathbb Q$, then the constants must supply five algebraically independent numbers, which means all of them.</p><p>Why are the inputs independent? Here the theorem helps itself. The first two columns show that $e$ and $\\pi$ are algebraically independent. So $\\log\\pi$ is not a fraction $a/b$, as this would give $\\pi^b=e^a$. Now the first three columns show that $e,\\pi,\\log\\pi$ are algebraically independent. A rational relation among all five inputs would be a polynomial relation among these three, so there is none.<span class=\"qed\">$\\square$</span></p><p>Other tables give other constants.</p>",
+   "formula": "",
+   "layout": "stack",
+   "aside": {
+    "after": "r tables give other constants.",
+    "ask": "Which table gives 2 to the power π?",
+    "body": "The inputs $i\\pi,\\ \\log2,\\ \\pi\\log2$ have outputs $-1,\\ 2,\\ 2^\\pi$. The three inputs are linearly independent over $\\mathbb Q$, so $\\pi$, $\\log2$ and $2^\\pi$ are algebraically independent."
+   }
+  },
+  {
+   "key": "shortest",
+   "page": 5,
+   "from": 363,
+   "toPage": 6,
+   "to": 298,
+   "label": "Proof strategy",
+   "location": "§1.2 · Outline",
+   "title": "Proof strategy: find an integer vector that cannot exist",
+   "takeaway": "A shortest counterexample forbids every integer vector with first entry zero.",
+   "intro": "Suppose that Theorem 1.5 fails. Adding $\\theta=2\\pi i$ to a counterexample leaves it one, so take a shortest list $\\theta,z_1,\\ldots,z_s$ that is linearly independent over $\\mathbb Q$, while $w(\\theta),w(z_1),\\ldots,w(z_s)$ are linearly dependent over $\\mathbb C$. Put $y_i:=e^{z_i}$. Each derivation $\\delta$ turns these forms into a vector. Because of the dependence, the vectors fill only a proper subspace $A$:",
+   "formula": "\\Big(\\delta\\theta,\\ \\delta z_1-\\frac{\\delta y_1}{y_1},\\ \\ldots,\\ \\delta z_s-\\frac{\\delta y_s}{y_s}\\Big)\\in A\\subsetneq\\mathbb C^{s+1}",
+   "answer": "<span class=\"key\">Claim: $A$ contains no vector $(0,n)$ with a nonzero $n\\in\\mathbb Z^s$.</span> Suppose it did, and project along this vector. Since $n$ is integral, the projection amounts to replacing $z_1,\\ldots,z_s$ by $s-1$ integer combinations of them. This shorter list is no counterexample, so the projection of $A$ is everything. But $A$ also contains the direction that we projected away. So $A$ is the whole space, a contradiction.<span class=\"gap\"></span>We shall find such a vector in $A$ anyway, and this will prove the theorem. Where do integers come from? In complex analysis they appear as orders of zeros and poles, that is, as residues of $dy/y$. To take residues we need an algebraic variety on which some $y_i$ has a zero or a pole. A hidden group will provide it.",
+   "layout": "stack"
+  },
+  {
+   "key": "residue",
+   "page": 7,
+   "from": 465,
+   "toPage": 8,
+   "to": 481,
+   "label": "Residues",
+   "location": "§2 · Proposition 2.1",
+   "title": "A subgroup would give us the integers",
+   "takeaway": "The residue of dy/y is an order of vanishing, which is an integer.",
+   "intro": "It does, provided that some $y_i$ is transcendental. We may call it $y_1$.",
+   "answer": "<div class=\"statement\"><p><button class=\"cite lead\" data-result=\"p2.1\">Proposition 2.1</button> <span class=\"name\">(A subgroup in the image)</span><b class=\"lead\">.</b> If $y_1$ is transcendental, there is an algebraic subgroup $H$ of $M$ that lies, near the identity, in the image of $\\Phi$ near $x$. Some direction in $W$ at $x$ is carried into $H$ by $\\Phi$, and $y_1$ changes along it.</p></div><p>The proof will occupy us until the end. First let us see why this is enough.</p><p>Take the points that $\\Phi$ sends into $H$, record each with its value $(a,b)$, and let $G$ be the smallest algebraic variety containing these pairs. On $G$ the logarithm disappears from the form</p><div class=\"show\">$$\\theta\\,dF:=dz-\\frac{dy}y-\\theta\\,db.$$</div><p>Since $y_1$ is not constant on $G$, it has a zero or a pole on a compactification. There $dz$ and $db$ have no residue, while $dy_i/y_i$ has as residue the order $m_i$ of $y_i$. So $-\\theta\\,dF$ has residue $m\\in\\mathbb Z^s$ with $m_1\\ne0$.</p><p>The values of $dF$ fill the same subspace of $\\mathbb C^s$ at every general point of $G$, and a residue cannot leave it [21]. Back near $x$, where the velocities of $H$ already belong to $\\Phi$, this puts $(0,m)$ into $A$. That vector was forbidden. <span class=\"key\">So all that remains is to find $H$.</span></p>",
+   "formula": "",
+   "layout": "stack",
+   "aside": {
+    "after": "idue the order $m_i$ of $y_i$.",
+    "ask": "How does a residue count zeros?",
+    "body": "The function $y=\\xi^2(1+\\xi)$ has a double zero at $\\xi=0$, and $$\\frac{dy}y=\\frac{2\\,d\\xi}\\xi+\\frac{d\\xi}{1+\\xi}.$$ The residue, which is the coefficient of $d\\xi/\\xi$, is $2$. For $z=\\xi^{-1}+3\\xi$ we get $dz=(-\\xi^{-2}+3)\\,d\\xi$. There is no $1/\\xi$ term, so the residue is $0$."
+   }
+  }
+ ]
+}

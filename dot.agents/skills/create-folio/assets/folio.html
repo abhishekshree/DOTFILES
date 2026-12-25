@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · Folio edition</title>
+<link rel="stylesheet" href="math/katex.min.css"><script src="math/katex.min.js"></script>
+<link rel="stylesheet" href="folio.css">
+<body class="cover">
+<header id="top">{{BACK_ARROW}}
+ <button class="brand" data-to="0">{{TITLE}}</button>
+ <nav>
+  <button id="b-deps">Dependencies</button>
+  <button id="b-terms">Definitions</button>
+  <button id="b-refs">References</button>
+  <button id="b-original">Original</button>
+  <a href="paper.pdf" target="_blank" rel="noopener">PDF&nbsp;↗</a>
+ </nav>
+</header>
+<aside id="paper" aria-label="The printed paper">
+ <div id="lens"><div id="sheets"></div><button id="return" hidden>↩ Back to the passage</button></div>
+ <div id="paperbar">
+  <span id="folio" class="mono"></span>
+  <button id="expand">Read the original</button>
+ </div>
+</aside>
+<main id="stage"></main>
+<footer id="spine" aria-label="Scenes"></footer>
+<svg id="thread" aria-hidden="true"><path id="threadrule"/><path id="threadpath" pathLength="1"/><path id="threadtip"/><circle id="threadend"/></svg>
+<div id="tip" role="tooltip" hidden></div>
+<div id="peek" role="dialog" aria-label="Statement" hidden></div>
+<div id="overlay" hidden><div id="sheet"></div></div>
+<script src="edition.js"></script><script src="figures.js"></script><script src="folio.js"></script>
+</body></html>

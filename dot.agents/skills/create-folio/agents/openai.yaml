@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Folio"
+  short_description: "Turn a research paper into an interactive Folio reading"
+  default_prompt: "Use $create-folio to turn this paper into an interactive reading in the original Folio layout."
