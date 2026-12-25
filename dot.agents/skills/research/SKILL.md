@@ -120,6 +120,8 @@ Choose the presentation that makes the evidence easiest to inspect. A concise te
 
 When the `show-me` skill is available, use its visual patterns when they fit: a claim/evidence map, a timeline, a comparison matrix, a causal diagram, a flow, or a focused HTML explainer. Honor the user's preference for real Excalidraw diagrams in multi-part visual explanations, with back/next navigation, and serve every HTML artifact through a local Python HTTP server as specified by `show-me`. Keep citations, caveats, and confidence labels attached to the claims they support; a visual is a presentation of the evidence, not evidence by itself. Pair it with a short plain-language takeaway and make the artifact accessible in the current harness. If visuals would add decoration without clarifying a real relationship, use text or a table instead.
 
+If producing a research presentation, make it a full companion to the report rather than a teaser: show the question, assumptions, research path, evidence, counterevidence, alternatives, uncertainty, and decision. Preserve useful source code and API details in readable monospace Excalidraw panels; label proposals and conceptual diffs clearly. Do not shrink or omit evidence just to reduce slide count.
+
 Use calibrated language: “observed,” “supported by,” “consistent with,” “suggests,” “not established,” and “unknown.” Attach confidence to individual claims rather than using one confidence label for the whole report. Do not present polished speculation as a fact, or a lack of found evidence as proof of absence. If no concrete conclusion is supported, say so and identify what evidence would resolve it.
 
 ## 9. Keep the loop finite
